@@ -174,7 +174,7 @@ button.project-row{cursor:pointer}
 
 /* Splitero project header: source frame uses a 64px mark and deliberate vertical rhythm. */
 .case-title-block{gap:0;margin:48px 0 48px;padding-bottom:48px;border-bottom:1px solid var(--line)}
-.case-project-mark{width:64px;height:64px;flex:0 0 64px;font-size:0;background:transparent}
+.case-project-mark{width:64px;height:64px;flex:0 0 64px;font-size:29px;background:transparent}
 .case-title-block h1{margin-top:24px;font-size:32px;line-height:42px;letter-spacing:-.04em}
 .case-title-block p{margin-top:12px;font-family:var(--mono);font-size:14px;line-height:33px}
 .visit-site{height:32px;margin-top:24px;padding:6px 10px;font-size:14px;line-height:20px;letter-spacing:.28px}
