@@ -444,3 +444,19 @@ button.project-row{cursor:pointer}
 @media (hover:hover) and (pointer:fine){
   .home-page .project-row:hover .project-arrow::after{transform:translate(3px,-3px)}
 }
+
+
+/* Exact 24px project arrow SVG supplied from Figma. */
+.home-page .project-arrow::after{content:none!important;display:none!important}
+.home-page .project-arrow svg{
+  display:block;
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  overflow:visible;
+}
+@media (hover:hover) and (pointer:fine){
+  .home-page .project-row:hover .project-arrow svg{
+    transform:translate(3px,-3px);
+  }
+}
