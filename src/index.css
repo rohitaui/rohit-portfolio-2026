@@ -201,7 +201,7 @@ button.project-row{cursor:pointer}
 /* HOME / PROJECTS — desktop frame 2058:931 */
 @media (min-width:1101px){
   body:has(.home-page){background:#f6f5f4}
-  .home-page{padding:120px 96px 160px;background:#f6f5f4}
+  .home-page{padding:80px 96px;background:#f6f5f4}
   .home-page .content-column{width:100%;max-width:816px;gap:64px}
   .home-page .site-header{width:100%;min-height:32px;align-items:center}
   .home-page .wordmark{font-family:var(--mono);font-size:14px;font-weight:400;line-height:19.6px;letter-spacing:.28px;text-transform:uppercase}
