@@ -1,15 +1,214 @@
-import { useState, useRef, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { portfolioAssets } from "./portfolioAssets";
+
 type Tab = "projects" | "visuals" | "motion";
-type View = "home" | "case";
-const A="/assets";
-const projects=[["Splitero","Product & Branding","9cff1.svg"],["Tria","Product Design 0–1","81d81.svg"],["Openfile","Framer templates, shown in full before you buy","e03da.png"],["Openfile","Framer templates, shown in full before you buy","e03da.png"]];
-const jobs=[["Product Designer","India- Remote","Product Designer","Jan 2025 to Aug 2026","2248c.png"],["Stealth Startup","India- Remote","Product Designer","Jan 2025 to Aug 2026","0ac05.svg"],["GTCSYS Technology Partners","Ahmedabad","Design Lead","Jan 2025 to Aug 2026","8b2da.svg"],["GTCSYS Technology Partners","Ahmedabad","Sr. UI/ UX Designer","Jan 2025 to Aug 2026",""],["Shiora Creative Studio","Raipur","Sr. UI Designer","Jan 2025 to Aug 2026","70919.png"],["Edit Ant","Raipur","UI Designer","Jan 2025 to Aug 2026","68262.svg"],["Film Studio","Raipur","Visual & Motion Designer","Jan 2025 to Aug 2026","b5305.png"]];
-const art=[["Clock widget","ace5a.png","clock"],["Privacy shopping bag","0eb4c.png","bag"],["Pricing plans","e8c2b.png","pricing"],["Booking strip","70919.png","booking"],["Space landing page","b5305.png","space"],["Project progress widget","2248c.png","progress"],["Gradient control","ace5a.png","gradient"],["Task dashboard","0eb4c.png","task"],["Activity card","e8c2b.png","activity"]];
-function Button({children,onClick,dark=false}:{children:ReactNode;onClick?:()=>void;dark?:boolean}){return <button className={`corner-button ${dark?"dark":""}`} onClick={onClick}>{children}</button>}
-function Header(){return <header><a className="identity" href="#top">Rohit</a><Button onClick={()=>location.href="mailto:rohitpatelhq@gmail.com?subject=Resume%20request"}>Resume <img src={A+"/fc2d9.svg"} alt=""/></Button></header>}
-function Experience(){return <section className="experience"><h2 className="eyebrow">Experience</h2>{jobs.map((j,i)=><div className="experience-row" key={i}><span className="company-mark">{j[4]&&<img src={A+"/"+j[4]} alt=""/>}</span><span className="company-copy"><span>{j[0]}</span><small>{j[1]}</small></span><span className="role-copy"><span>{j[2]}</span><small>{j[3]}</small></span></div>)}</section>}
-function Footer(){return <footer><h2 className="eyebrow">Elsewhere</h2><div className="contact-row"><div className="socials">{[["LinkedIn","f62ef.svg","https://www.linkedin.com/"],["Dribbble","34889.svg","https://dribbble.com/"],["Instagram","3b89f.svg","https://www.instagram.com/"],["GitHub","1baa5.svg","https://github.com/"]].map(([n,img,url])=><a key={n} aria-label={n} href={url} target="_blank" rel="noreferrer"><img src={A+"/"+img} alt=""/></a>)}</div><div className="contact-card"><b>Let’s<br/>connect</b><small>email</small><a href="mailto:rohitpatelhq@gmail.com">rohitpatelhq@gmail.com</a><small>contact</small><a href="tel:8457899552">8457899552</a></div></div><div className="credits"><span>© 2026 Rohit. All rights reserved.</span><span>Made with care in Figma</span></div></footer>}
-function Gallery({mode,setMode}:{mode:"visuals"|"motion";setMode:(v:"closed"|"expanded"|"clock")=>void}){const [offset,setOffset]=useState({x:0,y:0});const drag=useRef<{x:number;y:number;ox:number;oy:number}|null>(null);return <div className="gallery-shell"><div className={`gallery-canvas ${mode}`} onPointerDown={e=>{drag.current={x:e.clientX,y:e.clientY,ox:offset.x,oy:offset.y};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(drag.current)setOffset({x:drag.current.ox+e.clientX-drag.current.x,y:drag.current.oy+e.clientY-drag.current.y})}} onPointerUp={()=>drag.current=null} style={{transform:`translate(${offset.x}px,${offset.y}px)`}}>{art.map(([name,img,cls],i)=><button className={"artwork "+cls} key={i} aria-label={name} onClick={()=>cls==="clock"&&setMode("clock")}><img src={A+"/"+img} alt={name}/></button>)}</div><Button dark onClick={()=>setMode("expanded")}>Expand ⛶</Button></div>}
-function Home({openCase}:{openCase:()=>void}){const [tab,setTab]=useState<Tab>("projects");const [gallery,setGallery]=useState<"closed"|"expanded"|"clock">("closed");return <main id="top"><div className="page"><Header/><p className="intro">I’m a designer who builds calm, considered interfaces. Based in Seattle. Making things on the web.</p><section className="portfolio"><nav className="tabs">{(["projects","visuals","motion"] as Tab[]).map(t=><button key={t} className={tab===t?"tab active":"tab"} onClick={()=>setTab(t)}>{t}</button>)}</nav>{tab==="projects"?projects.map((p,i)=><button className="project-row" key={i} onClick={i===0?openCase:undefined}><span className={"project-mark "+(i>0?"dark":"")}><img src={A+"/"+p[2]} alt=""/></span><span className="project-copy"><span className="project-name">{p[0]}</span><small>{p[1]}</small></span><span className="arrow">→</span></button>):<Gallery mode={tab} setMode={setGallery}/>}</section><Experience/><Footer/></div>{gallery!=="closed"&&<div className="gallery-overlay"><Gallery mode={tab==="projects"?"visuals":tab} setMode={setGallery}/><Button dark onClick={()=>setGallery("closed")}>Close ×</Button>{gallery==="clock"&&<div className="clock-preview"><button onClick={()=>setGallery("expanded")}>×</button><img src={A+"/ace5a.png"} alt="Clock widget"/><span>Clock widget</span></div>}</div>}</main>}
-function CaseStudy({back}:{back:()=>void}){return <main className="case-page"><div className="case-content"><button className="back-link" onClick={back}>← PROJECTS</button><div className="case-heading"><div className="case-mark"><img src={A+"/9cff1.svg"} alt=""/></div><h1>Splitero</h1><p>Product & Branding</p><Button>Visit site ↗</Button></div><hr/><section className="case-section"><h2 className="eyebrow">Introduction</h2><p>Embark on a visual journey as we delve into the metamorphosis of a brand and product experience.</p></section><section className="case-section"><h2 className="eyebrow">Brand exploration</h2><div className="showcase"><img src={A+"/ace5a.png"} alt="Brand exploration"/><img src={A+"/0eb4c.png"} alt="Brand application"/></div></section><section className="case-section"><h2 className="eyebrow">Website experience</h2><img className="wide-art" src={A+"/e8c2b.png"} alt="Website experience"/></section><button className="back-link" onClick={back}>← BACK TO PROJECTS</button></div></main>}
-export default function App(){const [view,setView]=useState<View>("home");const back=()=>{setView("home");scrollTo(0,0)};return view==="case"?<CaseStudy back={back}/>:<Home openCase={()=>{setView("case");scrollTo(0,0)}}/>}
+type Overlay = "expanded" | "clock" | null;
+
+const projects = [
+  { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", action: true },
+  { name: "Tria", detail: "Product Design 0-1", mark: "✣", tone: "ink" },
+  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink" },
+  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink" },
+];
+
+const artwork = [
+  { name: "Clock widget", src: portfolioAssets.clock, className: "clock-art", preview: true },
+  { name: "Privacy shopping bag", src: portfolioAssets.privacy, className: "privacy-art" },
+  { name: "Pricing plans", src: portfolioAssets.plans, className: "plans-art" },
+  { name: "Booking strip", src: portfolioAssets.booking, className: "booking-art" },
+  { name: "Space landing page", src: portfolioAssets.space, className: "space-art" },
+  { name: "Project progress widget", src: portfolioAssets.progress, className: "progress-art" },
+  { name: "Gradient control", src: portfolioAssets.gradient, className: "gradient-art" },
+  { name: "Task dashboard", src: portfolioAssets.dashboard, className: "dashboard-art" },
+  { name: "Activity card", src: portfolioAssets.activity, className: "activity-art" },
+];
+
+const experience = [
+  { company: "Product Designer", location: "India- Remote", role: "PRODUCT DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "P", color: "pink" },
+  { company: "Stealth Startup", location: "India- Remote", role: "PRODUCT DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "▲", color: "grey" },
+  { company: "GTCSYS Technology Partners", location: "Ahmedabad", role: "DESIGN LEAD", dates: "Jan 2025 to Aug 2026", mark: "GTC", color: "blue" },
+  { company: "", location: "", role: "SR. UI/ UX DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "", color: "" },
+  { company: "Shiora Creative Studio", location: "Raipur", role: "SR. UI DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "shio", color: "pink" },
+  { company: "Edit Ant", location: "Raipur", role: "UI DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "ea", color: "grey" },
+  { company: "Film Studio", location: "Raipur", role: "VISUAL & MOTION DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "▧", color: "grey" },
+];
+
+function ActionButton({ children, onClick, dark = false }: { children: ReactNode; onClick?: () => void; dark?: boolean }) {
+  return <button className={`action-button ${dark ? "action-button-dark" : ""}`} onClick={onClick}>{children}</button>;
+}
+
+function Header() {
+  return (
+    <header className="site-header">
+      <a className="wordmark" href="#top" aria-label="Rohit home">ROHIT</a>
+      <a className="resume-link" href="mailto:rohitpatelhq@gmail.com?subject=Resume%20request">RESUME <span aria-hidden="true">↗</span></a>
+    </header>
+  );
+}
+
+function ProjectList({ onOpenCase }: { onOpenCase: () => void }) {
+  return <div className="project-list">
+    {projects.map((project, index) => {
+      const content = <>
+        <span className={`project-symbol ${project.tone}`}>{project.mark}</span>
+        <span className="project-copy"><span className="project-title">{project.name}</span><small>{project.detail}</small></span>
+        <span className="project-arrow" aria-hidden="true">↗</span>
+      </>;
+      return project.action
+        ? <button className="project-row" key={`${project.name}-${index}`} onClick={onOpenCase}>{content}</button>
+        : <div className="project-row project-row-static" key={`${project.name}-${index}`}>{content}</div>;
+    })}
+  </div>;
+}
+
+function Experience() {
+  return <section className="experience-section">
+    <h2 className="section-label">EXPERIENCE</h2>
+    <div className="experience-list">
+      {experience.map((item, index) => <div className={`experience-row ${item.company ? "" : "role-continuation"}`} key={index}>
+        <span className={`company-mark ${item.color}`}>{item.mark}</span>
+        <span className="company-details">{item.company && <span>{item.company}</span>}{item.location && <small>{item.location}</small>}</span>
+        <span className="role-details"><span>{item.role}</span><small>{item.dates}</small></span>
+      </div>)}
+    </div>
+  </section>;
+}
+
+function SocialIcon({ type }: { type: "linkedin" | "dribbble" | "instagram" | "github" }) {
+  if (type === "linkedin") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.5H2.4V21h2.8V8.5ZM3.8 6.8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4ZM21.6 13.8c0-3.7-2-5.4-4.7-5.4a4.1 4.1 0 0 0-3.7 2V8.5h-2.8V21h2.8v-6.2c0-1.6.3-3.2 2.4-3.2s2.1 1.9 2.1 3.3V21h2.9v-7.2Z"/></svg>;
+  if (type === "dribbble") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M7 4.3c4.7 5.2 7.3 10.1 8.8 15.1M3.3 9.2c5.6.3 11.4-1.2 15.3-4M5.4 18.9c3.1-4.1 8.5-6.2 15-5.2" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>;
+  if (type === "instagram") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.8" cy="6.5" r="1.2"/></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5c-4.2 1.3-4.2-2.1-5.9-2.5m11.8 5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C5.7 3.7 4.7 4 4.7 4a4.3 4.3 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+
+function Footer() {
+  const socials: Array<{ label: string; type: "linkedin" | "dribbble" | "instagram" | "github"; href: string }> = [
+    { label: "LinkedIn", type: "linkedin", href: "https://www.linkedin.com/" },
+    { label: "Dribbble", type: "dribbble", href: "https://dribbble.com/" },
+    { label: "Instagram", type: "instagram", href: "https://www.instagram.com/" },
+    { label: "GitHub", type: "github", href: "https://github.com/" },
+  ];
+  return <footer className="site-footer">
+    <h2 className="section-label">ELSEWHERE</h2>
+    <div className="footer-main">
+      <nav className="social-links" aria-label="Social links">{socials.map(s => <a key={s.type} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}><SocialIcon type={s.type}/></a>)}</nav>
+      <div className="contact-card">
+        <strong>Lets<br/>connect</strong>
+        <small>email</small><a href="mailto:rohitpatelhq@gmail.com">rohitpatelhq@gmail.com</a>
+        <small>contact</small><a href="tel:8457899552">8457899552</a>
+      </div>
+    </div>
+    <div className="footer-credits"><span>© 2026 Rohit. All rights reserved.</span><span>Made with care in Figma</span></div>
+  </footer>;
+}
+
+function Gallery({ mode, onClock, onExpand }: { mode: "visuals" | "motion"; onClock: () => void; onExpand: () => void }) {
+  return <section className={`gallery-section gallery-${mode}`} aria-label={mode === "visuals" ? "Visual work" : "Motion work"}>
+    <div className="gallery-grid">
+      {artwork.map((item, index) => <button className={`artwork-card ${item.className}`} key={item.name} onClick={item.preview ? onClock : undefined} aria-label={item.name}>
+        <img src={item.src} alt={item.name} loading={index > 3 ? "lazy" : "eager"}/>
+      </button>)}
+    </div>
+    <ActionButton dark onClick={onExpand}>EXPAND <span aria-hidden="true">⛶</span></ActionButton>
+  </section>;
+}
+
+function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"; onClose: () => void; onClock: () => void }) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("button")) return;
+    drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    setOffset({ x: drag.current.ox + event.clientX - drag.current.x, y: drag.current.oy + event.clientY - drag.current.y });
+  };
+  return <div className={`gallery-overlay gallery-${mode}`} role="dialog" aria-modal="true" aria-label="Expanded portfolio gallery">
+    <div className="gallery-overlay-header"><span>DRAG TO EXPLORE MORE</span><ActionButton dark onClick={onClose}>COLLAPSE <span aria-hidden="true">↘</span></ActionButton></div>
+    <div className="expanded-gallery-viewport" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+      <div className="expanded-gallery-grid" style={{ transform: `translate3d(${offset.x}px,${offset.y}px,0)` }}>
+        {artwork.map(item => <button key={item.name} className="expanded-artwork" onClick={item.preview ? onClock : undefined} aria-label={item.name}><img src={item.src} alt={item.name}/></button>)}
+      </div>
+    </div>
+  </div>;
+}
+
+function ClockPreview({ onClose }: { onClose: () => void }) {
+  return <div className="clock-overlay" role="dialog" aria-modal="true" aria-label="Clock widget preview" onClick={onClose}>
+    <button className="clock-close" onClick={onClose} aria-label="Close preview">×</button>
+    <img src={portfolioAssets.clock} alt="Clock widget with a digital time display and daily task checklist" onClick={event => event.stopPropagation()}/>
+  </div>;
+}
+
+function Home({ onOpenCase }: { onOpenCase: () => void }) {
+  const [tab, setTab] = useState<Tab>("projects");
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  return <main className="home-page" id="top">
+    <div className="content-column">
+      <Header/>
+      <p className="intro-copy">I’m a designer who builds calm, considered interfaces. Based in Seattle. Making things on the web.</p>
+      <section className="portfolio-section">
+        <nav className="portfolio-tabs" aria-label="Portfolio categories">
+          {(["projects", "visuals", "motion"] as Tab[]).map(value => <button key={value} className={tab === value ? "portfolio-tab active" : "portfolio-tab"} onClick={() => setTab(value)}>{value}</button>)}
+        </nav>
+        {tab === "projects" ? <ProjectList onOpenCase={onOpenCase}/> : <Gallery mode={tab} onClock={() => setOverlay("clock")} onExpand={() => setOverlay("expanded")}/>}
+      </section>
+      <Experience/>
+      <Footer/>
+    </div>
+    {overlay === "expanded" && <GalleryOverlay mode={tab === "projects" ? "visuals" : tab} onClose={() => setOverlay(null)} onClock={() => setOverlay("clock")}/>}
+    {overlay === "clock" && <ClockPreview onClose={() => setOverlay(null)}/>}
+  </main>;
+}
+
+const conclusion = [
+  ["Innovative Transformation", "Successfully evolved a basic wireframe into a visually captivating real estate website, showcasing design innovation."],
+  ["Exceeding Expectations", "Surpassed client expectations, setting a new standard for UI excellence in the real estate sector."],
+  ["Harmonious Brand Alignment", "Meticulously integrated design with the client's brand identity for a cohesive online presence."],
+  ["User-Centric Enhancement", "Prioritized user experience, ensuring seamless navigation and positive interaction for visitors."],
+  ["Visual Evolution", "Illustrated a remarkable visual evolution from initial wireframe to the final product."],
+  ["Aesthetic Professionalism", "Balanced creativity and professionalism through strategic use of color, illustrations, and layout."],
+  ["Setting New Standards", "Established a fresh benchmark for UI excellence, reflecting our commitment to design innovation."],
+  ["Testament to Commitment", "This case study stands as a testament to our commitment to innovation, client satisfaction, and overcoming design challenges."],
+];
+
+function CaseStudy({ onBack }: { onBack: () => void }) {
+  return <main className="case-page">
+    <div className="case-content">
+      <button className="back-link" onClick={onBack}>← PROJECTS</button>
+      <div className="case-title-block">
+        <div className="case-project-mark">S</div>
+        <h1>Splitero</h1>
+        <p>Product and Branding</p>
+        <a className="visit-site" href="https://splitero.com/" target="_blank" rel="noreferrer">VISIT SITE ↗</a>
+      </div>
+      <section className="case-section intro-case">
+        <h2 className="section-label">INTRODUCTION</h2>
+        <p>Embark on a visual journey as we delve into the metamorphosis of a rudimentary LoFi wireframe into a visually enchanting real estate website. Tasked with the challenge of breathing life into the client’s initial concept, our design journey unfolds with a focus on color schemes, illustrations, and an overall aesthetic overhaul.</p>
+        <img className="case-brand-image" src={portfolioAssets.caseBrand} alt="Splitero brand exploration and visual identity"/>
+      </section>
+      <section className="case-section objective-case">
+        <h2 className="section-label">OBJECTIVE</h2>
+        <p>Our mission was clear - elevate the client’s vision by infusing creativity, personality, and user-centric design into the initial wireframe, creating a digital space that not only meets functional requirements but also captivates the audience.</p>
+        <img className="case-website-image" src={portfolioAssets.caseWebsite} alt="Splitero real estate website interface design"/>
+      </section>
+      <section className="case-section conclusion-case">
+        <h2 className="section-label">CONCLUSION</h2>
+        <div className="conclusion-copy">{conclusion.map(([heading, body]) => <p key={heading}><strong>{heading}:</strong> {body}</p>)}</div>
+      </section>
+      <section className="more-projects">
+        <h2 className="section-label">MORE PROJECTS</h2>
+        {["Tria", "Tria", "Tria"].map((name, index) => <div className="more-project-row" key={index}><span className="project-symbol ink">✣</span><span><b>{name}</b><small>Product Design 0-1</small></span><span className="project-arrow">↗</span></div>)}
+      </section>
+      <Footer/>
+    </div>
+  </main>;
+}
+
+export default function App() {
+  const [view, setView] = useState<"home" | "case">("home");
+  const back = () => { setView("home"); window.scrollTo({ top: 0, behavior: "instant" }); };
+  return view === "case" ? <CaseStudy onBack={back}/> : <Home onOpenCase={() => { setView("case"); window.scrollTo({ top: 0, behavior: "instant" }); }}/>;
+}
