@@ -164,7 +164,7 @@ function Home({ onOpenCase }: { onOpenCase: () => void }) {
 }
 
 const conclusion = [
-  ["Innovative Transformation", "Successfully evolved a basic wireframe into a visually captivating real estate website, showcasing design innovation."],
+  ["nnovative Transformation", "Successfully evolved a basic wireframe into a visually captivating real estate website, showcasing design innovation."],
   ["Exceeding Expectations", "Surpassed client expectations, setting a new standard for UI excellence in the real estate sector."],
   ["Harmonious Brand Alignment", "Meticulously integrated design with the client's brand identity for a cohesive online presence."],
   ["User-Centric Enhancement", "Prioritized user experience, ensuring seamless navigation and positive interaction for visitors."],
