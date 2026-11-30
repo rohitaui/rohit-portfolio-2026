@@ -192,7 +192,7 @@ function CaseStudy({ onBack }: { onBack: () => void }) {
       <section className="case-section objective-case">
         <h2 className="section-label">OBJECTIVE</h2>
         <p>Our mission was clear - elevate the client’s vision by infusing creativity, personality, and user-centric design into the initial wireframe, creating a digital space that not only meets functional requirements but also captivates the audience.</p>
-        <div className="case-site-preview" aria-label="A visual mockup of the Splitero website interface"><div className="mock-browser"><div className="mock-browser-bar"><i/><i/><i/><span>splitero.com</span></div><div className="mock-nav"><b>Splitero</b><span>How it works</span><span>About us</span><span>FAQ</span><button>Get cash estimate</button></div><div className="mock-hero"><div><small>HOME EQUITY INVESTMENT</small><strong>Make your home<br/>work for you.</strong><p>Access your home equity without monthly payments.</p><button>Get cash estimate ↗</button></div><div className="mock-house"><img src={portfolioAssets.caseBrand} alt="Home photography used in the Splitero concept"/></div></div><div className="mock-benefits"><span>Quick cash</span><span>No monthly payments</span><span>Keep your home</span></div></div><div className="mock-side-card"><small>HOW IT WORKS</small><b>We partner with you for the life of your homeownership.</b><span>01&nbsp; Apply online</span><span>02&nbsp; Review your offer</span><span>03&nbsp; Receive funding</span></div></div>
+        <img className="case-website-image" src={portfolioAssets.caseWebsite} alt="Splitero website design screens and responsive page layouts"/>
       </section>
       <section className="case-section conclusion-case">
         <h2 className="section-label">CONCLUSION</h2>
