@@ -814,3 +814,18 @@ button.project-row{cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   .expanded-gallery-stage{transition:none!important}
 }
+
+
+/* The original frame uses a transparent dotted texture; recreate it as a repeating CSS pattern. */
+.gallery-overlay.gallery-expanded{
+  background:#d5dde6;
+}
+.expanded-gallery-stage{
+  z-index:20;
+  background-color:#d5dde6;
+  background-image:radial-gradient(circle,rgba(67,82,100,.17) .85px,transparent 1px);
+  background-size:18px 18px;
+}
+.expanded-gallery-texture{display:none}
+.expanded-gallery-toolbar{z-index:30}
+.expanded-gallery-drag-layer{z-index:10}
