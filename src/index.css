@@ -292,3 +292,9 @@ button.project-row{cursor:pointer}
   .home-page .portfolio-tab:nth-child(2){background-image:url("/assets/home/tab-visuals.svg");background-size:120px 30px;padding-top:8px}
   .home-page .portfolio-tab:nth-child(3){background-image:url("/assets/home/tab-motion.svg");background-size:120px 30px;padding-top:8px}
 }
+
+@media (min-width:1101px){
+  .home-page .portfolio-tab:nth-child(1){background:#eae7e3 url("/assets/home/tab-projects.svg") center bottom/100% 38px no-repeat}
+  .home-page .portfolio-tab:nth-child(2){background:#d5dde6 url("/assets/home/tab-visuals.svg") center bottom/100% 30px no-repeat}
+  .home-page .portfolio-tab:nth-child(3){background:#cbcfc6 url("/assets/home/tab-motion.svg") center bottom/100% 30px no-repeat}
+}
