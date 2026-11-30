@@ -155,16 +155,16 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
           ? <button className="expanded-gallery-artwork-button" onClick={onClock} aria-label="Preview clock widget"><img src={item.src} alt={item.name} draggable={false}/></button>
           : <img src={item.src} alt={item.name} draggable={false}/>}
       </div>)}
-      <div className="expanded-gallery-toolbar">
-        <div className="expanded-gallery-hint">
-          <span>DRAG TO EXPLORE MORE</span>
-          <img src="/assets/expanded-gallery/trackpad-input.svg" alt="" />
-        </div>
-        <button className="expanded-gallery-collapse" onClick={onClose}>
-          <span>COLLAPSE</span>
-          <img src="/assets/expanded-gallery/fullscreen-exit.svg" alt="" />
-        </button>
+    </div>
+    <div className="expanded-gallery-toolbar">
+      <div className="expanded-gallery-hint">
+        <span>DRAG TO EXPLORE MORE</span>
+        <img src="/assets/expanded-gallery/trackpad-input.svg" alt="" />
       </div>
+      <button className="expanded-gallery-collapse" onClick={onClose}>
+        <span>COLLAPSE</span>
+        <img src="/assets/expanded-gallery/fullscreen-exit.svg" alt="" />
+      </button>
     </div>
     <div className="expanded-gallery-drag-layer" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}/>
   </div>;
