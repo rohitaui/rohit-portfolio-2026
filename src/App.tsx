@@ -8,7 +8,7 @@ const projects = [
   { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", asset: "/assets/home/splitero-mark.png", action: true },
   { name: "Tria", detail: "Product Design 0-1", mark: "✣", tone: "ink", asset: "/assets/home/tria-mark.png" },
   { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink", asset: "/assets/home/openfile-mark.png" },
-  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink" },
+  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink", asset: "/assets/home/openfile-mark.png" },
 ];
 
 const artwork = [
