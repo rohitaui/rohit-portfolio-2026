@@ -667,3 +667,150 @@ button.project-row{cursor:pointer}
   .home-page .contact-card{width:232px;max-width:100%}
   .home-page .footer-credits{font-size:8px;line-height:13px}
 }
+
+
+/* EXPANDED GALLERY — exact composition from Figma 2058:57319 (2560 × 1351). */
+.gallery-overlay.gallery-expanded{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:block;
+  width:100vw;
+  height:100dvh;
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  background:#d5dde6;
+  cursor:grab;
+}
+.gallery-overlay.gallery-expanded:active{cursor:grabbing}
+.expanded-gallery-stage{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:2560px;
+  height:1351px;
+  transform-origin:center center;
+  overflow:visible;
+  pointer-events:none;
+}
+.expanded-gallery-texture{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:2560px;
+  height:1351px;
+  max-width:none;
+  object-fit:fill;
+  pointer-events:none;
+  user-select:none;
+}
+.expanded-gallery-artwork{
+  position:absolute;
+  display:block;
+  overflow:hidden;
+  padding:0;
+  border:0;
+  background:#f6f5f4;
+  pointer-events:none;
+}
+.expanded-gallery-artwork>img,
+.expanded-gallery-artwork-button,
+.expanded-gallery-artwork-button>img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+}
+.expanded-gallery-artwork>img,
+.expanded-gallery-artwork-button>img{object-fit:cover;user-select:none}
+.expanded-gallery-artwork-button{
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:zoom-in;
+  pointer-events:auto;
+}
+.expanded-booking>img{
+  position:absolute;
+  left:0;
+  top:-51.73%;
+  width:100%;
+  height:210.68%;
+  object-fit:cover;
+}
+.expanded-gallery-toolbar{
+  position:absolute;
+  z-index:30;
+  left:2130.06px;
+  top:100px;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  width:max-content;
+  pointer-events:auto;
+  cursor:default;
+}
+.expanded-gallery-hint,
+.expanded-gallery-collapse{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  height:32px;
+  box-sizing:border-box;
+  padding:6px 10px;
+  border:0;
+  border-radius:0;
+  white-space:nowrap;
+  font-family:var(--mono);
+  font-size:14px;
+  font-weight:400;
+  line-height:19.6px;
+  letter-spacing:.28px;
+  text-transform:uppercase;
+}
+.expanded-gallery-hint{
+  color:#21201c;
+  background:#f6f5f4;
+  border:.2px solid #e2e2e2;
+}
+.expanded-gallery-hint img,
+.expanded-gallery-collapse img{
+  display:block;
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  object-fit:contain;
+}
+.expanded-gallery-collapse{
+  color:#f6f5f4;
+  background:#21201c;
+  cursor:pointer;
+}
+.expanded-gallery-collapse:hover{background:#34332f}
+.expanded-gallery-collapse:focus-visible,
+.expanded-gallery-artwork-button:focus-visible{
+  outline:2px solid #21201c;
+  outline-offset:3px;
+}
+.expanded-gallery-drag-layer{
+  position:absolute;
+  z-index:10;
+  inset:0;
+  background:transparent;
+  cursor:grab;
+  touch-action:none;
+}
+.expanded-gallery-drag-layer:active{cursor:grabbing}
+@media (max-width:1100px){
+  .expanded-gallery-stage{
+    transform-origin:center center;
+  }
+}
+@media (max-width:600px){
+  .expanded-gallery-toolbar{transform:scale(.85);transform-origin:top right}
+}
+@media (prefers-reduced-motion:reduce){
+  .expanded-gallery-stage{transition:none!important}
+}
