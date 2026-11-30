@@ -133,19 +133,19 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
     setOffset({ x: drag.current.ox + event.clientX - drag.current.x, y: drag.current.oy + event.clientY - drag.current.y });
   };
   const artwork = [
-    { name: "Clock widget", src: "/assets/expanded-gallery/clock-widget-art.png", className: "expanded-clock", left: 59.34, top: 60.62, width: 434.551, height: 434.551, preview: true },
-    { name: "Task dashboard", src: "/assets/expanded-gallery/task-dashboard.png", className: "expanded-dashboard", left: 619.54, top: 82.58, width: 513.601, height: 513.601 },
-    { name: "Project progress widget", src: "/assets/expanded-gallery/project-progress.png", className: "expanded-progress", left: 1346.88, top: 100, width: 523.503, height: 523.503 },
-    { name: "Booking strip", src: "/assets/expanded-gallery/booking-strip.png", className: "expanded-booking", left: 2018.22, top: 215.32, width: 650.461, height: 308.742, crop: true },
-    { name: "Pricing plans", src: "/assets/expanded-gallery/pricing-plans.png", className: "expanded-plans", left: 41.84, top: 641.08, width: 628.319, height: 628.319 },
-    { name: "Space landing page", src: "/assets/expanded-gallery/space-landing-page.png", className: "expanded-space", left: 927.9, top: 666.82, width: 630.28, height: 630.28 },
-    { name: "Privacy shopping bag", src: "/assets/expanded-gallery/privacy-shopping-bag.png", className: "expanded-privacy", left: 1854.94, top: 676.48, width: 696.164, height: 696.164 },
-    { name: "Activity card", src: "/assets/expanded-gallery/activity-card.png", className: "expanded-activity", left: 546.24, top: 1317.51, width: 390.269, height: 390.269 },
+    { name: "Clock widget", src: portfolioAssets.clock, className: "expanded-clock", left: 59.34, top: 60.62, width: 434.551, height: 434.551, preview: true },
+    { name: "Task dashboard", src: portfolioAssets.dashboard, className: "expanded-dashboard", left: 619.54, top: 82.58, width: 513.601, height: 513.601 },
+    { name: "Project progress widget", src: portfolioAssets.progress, className: "expanded-progress", left: 1346.88, top: 100, width: 523.503, height: 523.503 },
+    { name: "Booking strip", src: portfolioAssets.booking, className: "expanded-booking", left: 2018.22, top: 215.32, width: 650.461, height: 308.742, crop: true },
+    { name: "Pricing plans", src: portfolioAssets.plans, className: "expanded-plans", left: 41.84, top: 641.08, width: 628.319, height: 628.319 },
+    { name: "Space landing page", src: portfolioAssets.space, className: "expanded-space", left: 927.9, top: 666.82, width: 630.28, height: 630.28 },
+    { name: "Privacy shopping bag", src: portfolioAssets.privacy, className: "expanded-privacy", left: 1854.94, top: 676.48, width: 696.164, height: 696.164 },
+    { name: "Activity card", src: portfolioAssets.activity, className: "expanded-activity", left: 546.24, top: 1317.51, width: 390.269, height: 390.269 },
   ];
 
   return <div className="gallery-overlay gallery-expanded" role="dialog" aria-modal="true" aria-label="Expanded portfolio gallery">
     <div className="expanded-gallery-stage" style={{ transform: `translate(-50%,-50%) translate(${offset.x}px,${offset.y}px) scale(${scale})` }}>
-      <img className="expanded-gallery-texture" src="/assets/expanded-gallery/texture.png" alt="" draggable={false}/>
+
       {artwork.map(item => <div
         key={item.name}
         className={`expanded-gallery-artwork ${item.className}`}
