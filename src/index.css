@@ -298,3 +298,37 @@ button.project-row{cursor:pointer}
   .home-page .portfolio-tab:nth-child(2){background:#d5dde6 url("/assets/home/tab-visuals.svg") center bottom/100% 30px no-repeat}
   .home-page .portfolio-tab:nth-child(3){background:#cbcfc6 url("/assets/home/tab-motion.svg") center bottom/100% 30px no-repeat}
 }
+
+
+/* Portfolio tabs: eased shape lift + content cross-fade */
+.portfolio-tabs{isolation:isolate}
+.portfolio-tab{
+  transform:translateY(0);
+  transform-origin:50% 100%;
+  transition:transform 280ms cubic-bezier(.22,.8,.24,1),color 220ms ease,background-size 280ms cubic-bezier(.22,.8,.24,1),filter 220ms ease;
+  will-change:transform,background-size;
+}
+.portfolio-tab:not(.active){transform:translateY(0)}
+.portfolio-tab.active{transform:translateY(-2px);z-index:5!important}
+.portfolio-tab:not(.active):hover{transform:translateY(-1px);z-index:4!important;color:#55534e}
+.portfolio-content-transition{width:100%;min-width:0;animation:portfolio-tab-enter 300ms cubic-bezier(.22,.8,.24,1) both}
+@keyframes portfolio-tab-enter{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media (min-width:1101px){
+  .home-page .portfolio-tab{background-position:center bottom;background-repeat:no-repeat}
+  .home-page .portfolio-tab:nth-child(1){background-size:120px 30px}
+  .home-page .portfolio-tab:nth-child(1).active{background-size:120px 38px}
+  .home-page .portfolio-tab:nth-child(2),
+  .home-page .portfolio-tab:nth-child(3){background-size:120px 30px}
+  .home-page .portfolio-tab:nth-child(2).active,
+  .home-page .portfolio-tab:nth-child(3).active{background-size:120px 38px}
+  .home-page .portfolio-tab:nth-child(1):not(.active){padding-top:8px}
+  .home-page .portfolio-tab:nth-child(2):not(.active),
+  .home-page .portfolio-tab:nth-child(3):not(.active){padding-top:8px}
+  .home-page .portfolio-tab.active{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .portfolio-tab,.portfolio-content-transition{transition:none!important;animation:none!important;transform:none!important}
+}
