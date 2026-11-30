@@ -420,3 +420,28 @@ button.project-row{cursor:pointer}
   .home-page .project-row,
   .home-page .project-row *{transition:none!important}
 }
+
+
+/* The exported arrow PNG contains an opaque pale-blue square.
+   Replace it with a clean vector-like text arrow so the row background shows through. */
+.home-page .project-arrow img{display:none!important}
+.home-page .project-arrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#21201c;
+  background:transparent!important;
+}
+.home-page .project-arrow::after{
+  content:"↗";
+  display:block;
+  font-family:Arial,sans-serif;
+  font-size:22px;
+  font-weight:400;
+  line-height:1;
+  color:inherit;
+  transition:transform 240ms cubic-bezier(.2,.75,.25,1);
+}
+@media (hover:hover) and (pointer:fine){
+  .home-page .project-row:hover .project-arrow::after{transform:translate(3px,-3px)}
+}
