@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 import { portfolioAssets } from "./portfolioAssets";
 
 type Tab = "projects" | "visuals" | "motion";
-type Overlay = "expanded" | "clock" | null;
+type Overlay = "expanded" | null;
+type SelectedMedia = { src: string; alt: string } | null;
 
 const projects = [
   { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", asset: "/assets/home/splitero-mark.png", action: true },
@@ -100,10 +101,10 @@ function Footer() {
   </footer>;
 }
 
-function Gallery({ mode, onClock, onExpand }: { mode: "visuals" | "motion"; onClock: () => void; onExpand: () => void }) {
+function Gallery({ mode, onOpenMedia, onExpand }: { mode: "visuals" | "motion"; onOpenMedia: (media: { src: string; alt: string }) => void; onExpand: () => void }) {
   return <section className={`gallery-section gallery-${mode}`} aria-label={mode === "visuals" ? "Visual work" : "Motion work"}>
     <div className="gallery-grid">
-      {artwork.map((item, index) => <button className={`artwork-card ${item.className}`} key={item.name} onClick={item.preview ? onClock : undefined} aria-label={item.name}>
+      {artwork.map((item, index) => <button className={`artwork-card ${item.className}`} key={item.name} onClick={() => onOpenMedia({ src: item.src, alt: item.name })} aria-label={`Open ${item.name}`}>
         <img src={item.src} alt={item.name} loading={index > 3 ? "lazy" : "eager"}/>
       </button>)}
     </div>
@@ -111,7 +112,7 @@ function Gallery({ mode, onClock, onExpand }: { mode: "visuals" | "motion"; onCl
   </section>;
 }
 
-function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"; onClose: () => void; onClock: () => void }) {
+function GalleryOverlay({ mode, onClose, onOpenMedia }: { mode: "visuals" | "motion"; onClose: () => void; onOpenMedia: (media: { src: string; alt: string }) => void }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
@@ -162,9 +163,7 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
         className={`expanded-gallery-artwork ${item.className}`}
         style={{ left: item.left, top: item.top, width: item.width, height: item.height }}
       >
-        {item.preview
-          ? <button className="expanded-gallery-artwork-button" onClick={onClock} aria-label="Preview clock widget"><img src={item.src} alt={item.name} draggable={false}/></button>
-          : <img src={item.src} alt={item.name} draggable={false}/>}
+        <button className="expanded-gallery-artwork-button" onClick={() => onOpenMedia({ src: item.src, alt: item.name })} aria-label={`View ${item.name}`}><img src={item.src} alt={item.name} draggable={false}/></button>
       </div>)}
     </div>
     <div className="expanded-gallery-toolbar">
@@ -181,6 +180,60 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
   </div>;
 }
 
+function MediaLightbox({ media, onClose }: { media: { src: string; alt: string }; onClose: () => void }) {
+  const [zoom, setZoom] = useState(1);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const isVideo = /\\.(mp4|webm|ogg)(?:[?#]|$)/i.test(media.src);
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); onClose(); }
+      if (event.key === "+" || event.key === "=") setZoom(value => Math.min(4, value + .25));
+      if (event.key === "-") setZoom(value => Math.max(1, value - .25));
+      if (event.key === "0") { setZoom(1); setPosition({ x: 0, y: 0 }); }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  const changeZoom = (amount: number) => setZoom(value => {
+    const next = Math.min(4, Math.max(1, value + amount));
+    if (next === 1) setPosition({ x: 0, y: 0 });
+    return next;
+  });
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (zoom <= 1 || isVideo) return;
+    drag.current = { x: event.clientX, y: event.clientY, ox: position.x, oy: position.y };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    setPosition({ x: drag.current.ox + event.clientX - drag.current.x, y: drag.current.oy + event.clientY - drag.current.y });
+  };
+  const onWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    changeZoom(event.deltaY < 0 ? .2 : -.2);
+  };
+
+  return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label={media.alt} onClick={onClose}>
+    <button className="media-lightbox-close" onClick={onClose} aria-label="Close media viewer">×</button>
+    <div className="media-lightbox-controls" onClick={event => event.stopPropagation()}>
+      <button onClick={() => changeZoom(-.25)} aria-label="Zoom out" disabled={zoom <= 1}>−</button>
+      <span>{Math.round(zoom * 100)}%</span>
+      <button onClick={() => changeZoom(.25)} aria-label="Zoom in" disabled={zoom >= 4}>+</button>
+      <button onClick={() => { setZoom(1); setPosition({ x: 0, y: 0 }); }} aria-label="Reset zoom">RESET</button>
+    </div>
+    <div className="media-lightbox-stage" onClick={event => event.stopPropagation()} onWheel={onWheel} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+      {isVideo
+        ? <video src={media.src} controls autoPlay playsInline/>
+        : <img src={media.src} alt={media.alt} draggable={false} style={{ transform: `translate(${position.x}px,${position.y}px) scale(${zoom})` }}/>}
+    </div>
+    <span className="media-lightbox-caption">{media.alt}</span>
+  </div>;
+}
+
 function ClockPreview({ onClose }: { onClose: () => void }) {
   return <div className="clock-overlay" role="dialog" aria-modal="true" aria-label="Clock widget preview" onClick={onClose}>
     <button className="clock-close" onClick={onClose} aria-label="Close preview">×</button>
@@ -191,6 +244,7 @@ function ClockPreview({ onClose }: { onClose: () => void }) {
 function Home({ onOpenCase }: { onOpenCase: () => void }) {
   const [tab, setTab] = useState<Tab>("projects");
   const [overlay, setOverlay] = useState<Overlay>(null);
+  const [selectedMedia, setSelectedMedia] = useState<SelectedMedia>(null);
   return <main className="home-page" id="top">
     <div className="content-column">
       <Header/>
@@ -199,13 +253,13 @@ function Home({ onOpenCase }: { onOpenCase: () => void }) {
         <nav className="portfolio-tabs" aria-label="Portfolio categories">
           {(["projects", "visuals", "motion"] as Tab[]).map(value => <button key={value} className={tab === value ? "portfolio-tab active" : "portfolio-tab"} onClick={() => setTab(value)}>{value}</button>)}
         </nav>
-        {tab === "projects" ? <ProjectList onOpenCase={onOpenCase}/> : <Gallery mode={tab} onClock={() => setOverlay("clock")} onExpand={() => setOverlay("expanded")}/>}
+        {tab === "projects" ? <ProjectList onOpenCase={onOpenCase}/> : <Gallery mode={tab} onOpenMedia={setSelectedMedia} onExpand={() => setOverlay("expanded")}/>}
       </section>
       <Experience/>
       <Footer/>
     </div>
-    {overlay === "expanded" && <GalleryOverlay mode={tab === "projects" ? "visuals" : tab} onClose={() => setOverlay(null)} onClock={() => setOverlay("clock")}/>}
-    {overlay === "clock" && <ClockPreview onClose={() => setOverlay(null)}/>}
+    {overlay === "expanded" && <GalleryOverlay mode={tab === "projects" ? "visuals" : tab} onClose={() => setOverlay(null)} onOpenMedia={setSelectedMedia}/>}
+    {selectedMedia && <MediaLightbox media={selectedMedia} onClose={() => setSelectedMedia(null)}/>}
   </main>;
 }
 
