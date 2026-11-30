@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { portfolioAssets } from "./portfolioAssets";
 
 type Tab = "projects" | "visuals" | "motion";
@@ -113,7 +113,16 @@ function Gallery({ mode, onClock, onExpand }: { mode: "visuals" | "motion"; onCl
 
 function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"; onClose: () => void; onClock: () => void }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [scale, setScale] = useState(1);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+
+  useEffect(() => {
+    const updateScale = () => setScale(Math.max(window.innerWidth / 2560, window.innerHeight / 1351));
+    updateScale();
+    window.addEventListener("resize", updateScale);
+    return () => window.removeEventListener("resize", updateScale);
+  }, []);
+
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("button")) return;
     drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y };
@@ -123,13 +132,41 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
     if (!drag.current) return;
     setOffset({ x: drag.current.ox + event.clientX - drag.current.x, y: drag.current.oy + event.clientY - drag.current.y });
   };
-  return <div className={`gallery-overlay gallery-${mode}`} role="dialog" aria-modal="true" aria-label="Expanded portfolio gallery">
-    <div className="gallery-overlay-header"><span>DRAG TO EXPLORE MORE</span><ActionButton dark onClick={onClose}>COLLAPSE <span aria-hidden="true">↘</span></ActionButton></div>
-    <div className="expanded-gallery-viewport" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
-      <div className="expanded-gallery-grid" style={{ transform: `translate3d(${offset.x}px,${offset.y}px,0)` }}>
-        {artwork.map(item => <button key={item.name} className="expanded-artwork" onClick={item.preview ? onClock : undefined} aria-label={item.name}><img src={item.src} alt={item.name}/></button>)}
+  const artwork = [
+    { name: "Clock widget", src: "/assets/expanded-gallery/clock-widget-art.png", className: "expanded-clock", left: 59.34, top: 60.62, width: 434.551, height: 434.551, preview: true },
+    { name: "Task dashboard", src: "/assets/expanded-gallery/task-dashboard.png", className: "expanded-dashboard", left: 619.54, top: 82.58, width: 513.601, height: 513.601 },
+    { name: "Project progress widget", src: "/assets/expanded-gallery/project-progress.png", className: "expanded-progress", left: 1346.88, top: 100, width: 523.503, height: 523.503 },
+    { name: "Booking strip", src: "/assets/expanded-gallery/booking-strip.png", className: "expanded-booking", left: 2018.22, top: 215.32, width: 650.461, height: 308.742, crop: true },
+    { name: "Pricing plans", src: "/assets/expanded-gallery/pricing-plans.png", className: "expanded-plans", left: 41.84, top: 641.08, width: 628.319, height: 628.319 },
+    { name: "Space landing page", src: "/assets/expanded-gallery/space-landing-page.png", className: "expanded-space", left: 927.9, top: 666.82, width: 630.28, height: 630.28 },
+    { name: "Privacy shopping bag", src: "/assets/expanded-gallery/privacy-shopping-bag.png", className: "expanded-privacy", left: 1854.94, top: 676.48, width: 696.164, height: 696.164 },
+    { name: "Activity card", src: "/assets/expanded-gallery/activity-card.png", className: "expanded-activity", left: 546.24, top: 1317.51, width: 390.269, height: 390.269 },
+  ];
+
+  return <div className="gallery-overlay gallery-expanded" role="dialog" aria-modal="true" aria-label="Expanded portfolio gallery">
+    <div className="expanded-gallery-stage" style={{ transform: `translate(-50%,-50%) translate(${offset.x}px,${offset.y}px) scale(${scale})` }}>
+      <img className="expanded-gallery-texture" src="/assets/expanded-gallery/texture.png" alt="" draggable={false}/>
+      {artwork.map(item => <div
+        key={item.name}
+        className={`expanded-gallery-artwork ${item.className}`}
+        style={{ left: item.left, top: item.top, width: item.width, height: item.height }}
+      >
+        {item.preview
+          ? <button className="expanded-gallery-artwork-button" onClick={onClock} aria-label="Preview clock widget"><img src={item.src} alt={item.name} draggable={false}/></button>
+          : <img src={item.src} alt={item.name} draggable={false}/>}
+      </div>)}
+      <div className="expanded-gallery-toolbar">
+        <div className="expanded-gallery-hint">
+          <span>DRAG TO EXPLORE MORE</span>
+          <img src="/assets/expanded-gallery/trackpad-input.svg" alt="" />
+        </div>
+        <button className="expanded-gallery-collapse" onClick={onClose}>
+          <span>COLLAPSE</span>
+          <img src="/assets/expanded-gallery/fullscreen-exit.svg" alt="" />
+        </button>
       </div>
     </div>
+    <div className="expanded-gallery-drag-layer" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}/>
   </div>;
 }
 
