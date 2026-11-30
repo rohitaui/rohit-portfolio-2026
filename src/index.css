@@ -741,9 +741,10 @@ button.project-row{cursor:pointer}
 }
 .expanded-gallery-toolbar{
   position:absolute;
-  z-index:30;
-  left:2130.06px;
-  top:100px;
+  z-index:80;
+  top:24px;
+  right:24px;
+  left:auto;
   display:flex;
   align-items:flex-start;
   gap:10px;
