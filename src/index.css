@@ -66,3 +66,26 @@ button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inher
 .gallery-grid,.expanded-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 button.project-row{cursor:pointer}
 @media(max-width:1100px){.gallery-grid,.expanded-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Figma desktop geometry: 2560px reference frame, 816px content column. */
+:root{color:#21201c;background:#f6f5f4;--paper:#f6f5f4;--ink:#21201c;--line:#e2e2e2}
+.gallery-section{position:relative;width:100%;height:auto;aspect-ratio:816/862;padding:0;overflow:hidden;background:#d5dde6}
+.gallery-motion{background:#d5d9d0}
+.gallery-grid{position:absolute;inset:0;display:block;width:100%;height:100%;gap:0}
+.gallery-section .artwork-card{position:absolute;display:block;min-width:0;aspect-ratio:auto;padding:0;overflow:hidden;border:0;background:transparent}
+.gallery-section .artwork-card img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery-section .clock-art{left:2.45%;top:2.32%;width:32.76%;height:31.0%}
+.gallery-section .privacy-art{left:37.83%;top:2.48%;width:37.82%;height:35.8%}
+.gallery-section .plans-art{left:2.45%;top:35.26%;width:25.1%;height:23.76%}
+.gallery-section .booking-art{left:2.45%;top:64.56%;width:25.1%;height:11.28%}
+.gallery-section .space-art{left:32.57%;top:46.0%;width:28.58%;height:27.05%}
+.gallery-section .progress-art{left:65.67%;top:46.72%;width:39.46%;height:37.35%}
+.gallery-section .gradient-art{left:44.57%;top:85.55%;width:41.95%;height:37.14%}
+.gallery-section .dashboard-art{left:78.34%;top:17.85%;width:25.1%;height:23.76%}
+.gallery-section .activity-art{left:2.45%;top:77.81%;width:21.0%;height:19.87%}
+.gallery-section>.action-button{top:20px;right:20px;min-height:0;padding:6px 10px;font-size:14px;line-height:19.6px;letter-spacing:.28px}
+@media(max-width:600px){
+ .gallery-section{aspect-ratio:816/862}
+ .gallery-section>.action-button{top:10px;right:10px;padding:4px 7px;font-size:9px;line-height:13px}
+}
