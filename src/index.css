@@ -257,3 +257,29 @@ button.project-row{cursor:pointer}
   .home-page .connect-sticker{position:absolute;top:-12px;right:-10px;display:block;width:62.86px;height:34.287px;object-fit:contain}
   .home-page .footer-credits{display:flex;justify-content:space-between;align-items:flex-start;width:100%;height:21px;padding:0;border:0;font-family:var(--mono);font-size:14px;font-weight:400;line-height:21px;letter-spacing:0;text-transform:none;color:rgba(33,32,28,.4)}
 }
+
+
+/* HOME / PROJECTS — exact vertical rhythm and experience geometry from 2058:931 */
+@media (min-width:1101px){
+  .home-page .intro-copy{height:98px}
+  .home-page .portfolio-section{height:441.59375px}
+  .home-page .experience-section{height:543px;gap:8px}
+  .home-page .experience-section>.section-label{height:19px;line-height:18.2px}
+  .home-page .experience-list{height:516px;display:flex;flex-direction:column;gap:0}
+  .home-page .experience-row{height:68px;min-height:68px;flex:0 0 68px;margin:0;padding:0;gap:16px;border-bottom:1px solid #e2e2e2}
+  .home-page .experience-row:nth-child(1),
+  .home-page .experience-row:nth-child(2),
+  .home-page .experience-row:nth-child(4),
+  .home-page .experience-row:nth-child(5),
+  .home-page .experience-row:nth-child(6){margin-bottom:8px}
+  .home-page .experience-row:nth-child(3){border-bottom:0}
+  .home-page .experience-row:nth-child(3) .company-details{flex-basis:600px}
+  .home-page .role-details{flex:0 0 144px;width:144px}
+  .home-page .role-continuation .role-details{flex-basis:160px;width:160px}
+  .home-page .experience-row:nth-child(7) .role-details{flex-basis:202px;width:202px}
+  .home-page .site-footer{height:212px;display:flex;flex-direction:column;gap:0}
+  .home-page .site-footer>.section-label{height:19px;margin:0 0 16px;line-height:18.2px}
+  .home-page .footer-main{height:92px;min-height:92px;margin:0 0 64px}
+  .home-page .contact-card{height:92px;min-height:92px}
+  .home-page .footer-credits{height:21px;min-height:21px;padding:0;margin:0;border:0}
+}
