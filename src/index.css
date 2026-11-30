@@ -882,3 +882,134 @@ button.project-row{cursor:pointer}
   .media-lightbox-controls{top:14px;left:12px;transform:none;gap:4px}
   .media-lightbox-caption{bottom:12px;font-size:9px}
 }
+
+
+/* Figma 2058:74771 — full-screen media preview state */
+.media-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  display:block;
+  padding:0;
+  overflow:hidden;
+  background:rgba(33,32,28,.60);
+  backdrop-filter:none;
+  color:#21201c;
+  animation:media-preview-in .18s ease-out both;
+}
+@keyframes media-preview-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+.media-lightbox-stage{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:min(40.74vw,77.2vh);
+  height:min(40.74vw,77.2vh);
+  max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 32px);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  transform:translate(-50%,-50%);
+  background:#f6f5f4;
+  touch-action:none;
+  cursor:grab;
+}
+.media-lightbox-stage:active{cursor:grabbing}
+.media-lightbox-stage img,
+.media-lightbox-stage video{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  transform-origin:center center;
+  transition:transform .16s ease;
+  user-select:none;
+}
+.media-lightbox-stage video{background:#f6f5f4}
+.media-lightbox-close{
+  position:absolute;
+  z-index:5;
+  top:min(5.94vw,152px);
+  right:min(3.9vw,100px);
+  width:min(3.75vw,96px);
+  height:min(3.75vw,96px);
+  display:block;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  cursor:pointer;
+}
+.media-lightbox-close img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.media-lightbox-close:hover{opacity:.82}
+.media-lightbox-close:focus-visible,
+.media-lightbox-controls button:focus-visible{
+  outline:2px solid #f6f5f4;
+  outline-offset:4px;
+}
+.media-lightbox-controls{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:clamp(18px,3.2vh,44px);
+  top:auto;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 8px;
+  border:1px solid rgba(246,245,244,.24);
+  border-radius:2px;
+  background:rgba(33,32,28,.88);
+  color:#f6f5f4;
+  font:12px var(--mono);
+}
+.media-lightbox-controls button{
+  min-width:32px;
+  height:30px;
+  padding:0 9px;
+  border:0;
+  border-radius:0;
+  background:rgba(246,245,244,.12);
+  color:#f6f5f4;
+  font:inherit;
+  cursor:pointer;
+}
+.media-lightbox-controls button:disabled{opacity:.35;cursor:default}
+.media-lightbox-controls span{min-width:48px;text-align:center}
+.media-lightbox-caption{display:none}
+@media(max-width:600px){
+  .media-lightbox-stage{
+    width:min(84vw,72vh);
+    height:min(84vw,72vh);
+    max-width:calc(100vw - 32px);
+    max-height:calc(100dvh - 120px);
+  }
+  .media-lightbox-close{
+    top:16px;
+    right:16px;
+    width:48px;
+    height:48px;
+  }
+  .media-lightbox-controls{
+    bottom:16px;
+    gap:4px;
+    padding:5px;
+  }
+  .media-lightbox-controls button{min-width:30px;height:30px;padding:0 7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .media-lightbox{animation:none}
+  .media-lightbox-stage img,.media-lightbox-stage video{transition:none}
+}
