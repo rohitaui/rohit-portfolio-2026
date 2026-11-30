@@ -460,3 +460,181 @@ button.project-row{cursor:pointer}
     transform:translate(3px,-3px);
   }
 }
+
+
+/* FOOTER — Figma frame 2058:57260 (816 × 212) */
+@media (min-width:1101px){
+  .home-page .site-footer{
+    width:100%;
+    height:212px;
+    min-height:212px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .home-page .site-footer>.section-label{
+    width:100%;
+    height:19px;
+    flex:0 0 19px;
+    margin:0 0 16px;
+    font-family:Geist,"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    font-weight:500;
+    line-height:18.2px;
+    letter-spacing:.52px;
+    text-transform:uppercase;
+    color:rgba(33,32,28,.4);
+  }
+  .home-page .footer-main{
+    width:100%;
+    height:92px;
+    min-height:92px;
+    flex:0 0 92px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:0;
+    margin:0 0 64px;
+  }
+  .home-page .social-links{
+    width:144px;
+    height:24px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .home-page .social-links a{
+    width:24px;
+    height:24px;
+    flex:0 0 24px;
+    display:grid;
+    place-items:center;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    color:#21201c;
+  }
+  .home-page .social-links a:hover{background:transparent;opacity:.7}
+  .home-page .social-links img{
+    display:block;
+    width:24px;
+    height:24px;
+    object-fit:contain;
+  }
+  .home-page .contact-card{
+    position:relative;
+    width:221px;
+    height:92px;
+    min-height:92px;
+    flex:0 0 221px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:10px;
+    margin:0;
+    padding:10px 20px;
+    overflow:visible;
+    border:0;
+    border-radius:0;
+    background:#eae7e3;
+  }
+  .home-page .contact-field{
+    width:181px;
+    height:31px;
+    min-height:31px;
+    flex:0 0 31px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+    margin:0;
+    padding:0;
+  }
+  .home-page .contact-card small{
+    display:block;
+    height:9px;
+    margin:0;
+    padding:0;
+    font-family:"Geist Mono",monospace;
+    font-size:8px;
+    font-weight:400;
+    line-height:8.915px;
+    letter-spacing:0;
+    text-transform:none;
+    color:rgba(33,32,28,.4);
+  }
+  .home-page .contact-card a{
+    display:block;
+    height:18px;
+    margin:0;
+    padding:0;
+    font-family:Geist,"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    font-weight:400;
+    line-height:17.829px;
+    letter-spacing:0;
+    color:#000;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .home-page .connect-sticker{
+    position:absolute;
+    top:-12px;
+    right:-10px;
+    z-index:2;
+    display:block;
+    width:62.86px;
+    height:34.287px;
+    object-fit:contain;
+  }
+  .home-page .contact-scallops{
+    position:absolute;
+    left:0;
+    bottom:-5.262px;
+    display:block;
+    width:100%;
+    height:15.024px;
+    pointer-events:none;
+    background-image:radial-gradient(circle 7.512px at 7.512px 7.512px,#eae7e3 99%,transparent 100%);
+    background-repeat:repeat-x;
+    background-size:12.116px 15.024px;
+  }
+  .home-page .footer-credits{
+    width:100%;
+    height:21px;
+    min-height:21px;
+    flex:0 0 21px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:0;
+    margin:0;
+    padding:0;
+    border:0;
+    font-family:"Geist Mono",monospace;
+    font-size:14px;
+    font-weight:400;
+    line-height:21px;
+    letter-spacing:0;
+    text-transform:none;
+    color:rgba(33,32,28,.4);
+  }
+}
+
+/* Keep the footer fluid on tablet and mobile. */
+@media (max-width:1100px){
+  .home-page .site-footer{height:auto;min-height:0;gap:26px}
+  .home-page .footer-main{height:auto;min-height:0;margin:0;align-items:flex-start}
+  .home-page .contact-card{height:92px;min-height:92px;box-sizing:border-box;overflow:visible}
+  .home-page .contact-field{display:flex;flex-direction:column;gap:4px}
+  .home-page .contact-scallops{display:none}
+  .home-page .footer-credits{height:auto;min-height:21px;padding:0;border:0}
+}
+@media (max-width:600px){
+  .home-page .footer-main{flex-direction:column;gap:28px}
+  .home-page .contact-card{width:221px;max-width:100%}
+  .home-page .footer-credits{flex-wrap:wrap;row-gap:8px}
+}
