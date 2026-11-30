@@ -196,3 +196,64 @@ button.project-row{cursor:pointer}
  .home-page,.case-page{padding:32px 24px 40px}
  .back-link{min-height:44px;display:flex;align-items:center}
 }
+
+
+/* HOME / PROJECTS — desktop frame 2058:931 */
+@media (min-width:1101px){
+  body:has(.home-page){background:#f6f5f4}
+  .home-page{padding:120px 96px 160px;background:#f6f5f4}
+  .home-page .content-column{width:100%;max-width:816px;gap:64px}
+  .home-page .site-header{width:100%;min-height:32px;align-items:center}
+  .home-page .wordmark{font-family:var(--mono);font-size:14px;font-weight:400;line-height:19.6px;letter-spacing:.28px;text-transform:uppercase}
+  .home-page .resume-link{height:32px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border:.2px solid #21201c;background:#eae7e3;font-family:var(--mono);font-size:14px;font-weight:400;line-height:19.6px;letter-spacing:.28px}
+  .home-page .resume-icon{display:block;width:14px;height:14px;object-fit:contain}
+  .home-page .intro-copy{width:100%;max-width:560px;margin:0;font-family:var(--mono);font-size:20px;font-weight:300;line-height:32.5px;letter-spacing:0;color:#21201c}
+  .home-page .portfolio-section{width:100%;display:flex;flex-direction:column;align-items:stretch}
+  .home-page .portfolio-tabs{height:38px;min-height:38px;display:flex;align-items:flex-end;isolation:isolate}
+  .home-page .portfolio-tab{position:relative;width:120px;min-width:120px;height:38px;display:flex;align-items:center;justify-content:center;margin-right:-19px;padding:0;border:0;border-radius:11px 11px 0 0;font-family:var(--mono);font-size:13px;font-weight:500;line-height:18.2px;letter-spacing:.52px;text-transform:uppercase;cursor:pointer}
+  .home-page .portfolio-tab:nth-child(1){z-index:3;background:#eae7e3;color:#21201c}
+  .home-page .portfolio-tab:nth-child(2){z-index:2;background:#dfe5eb;color:rgba(33,32,28,.4)}
+  .home-page .portfolio-tab:nth-child(3){z-index:1;background:#d9ddd3;color:rgba(33,32,28,.4)}
+  .home-page .portfolio-tab.active:after{display:none}
+  .home-page .project-list{width:100%;display:flex;flex-direction:column;gap:16px;padding:0;background:#eae7e3}
+  .home-page .project-row{width:100%;height:88.898px;min-height:88.898px;flex:0 0 88.898px;display:flex;align-items:center;gap:16px;padding:20px;border:0;border-bottom:2px solid #e2e2e2;background:#eae7e3;text-align:left}
+  .home-page .project-symbol{width:40px;height:40px;flex:0 0 40px;display:block;overflow:hidden;border-radius:0;background:transparent}
+  .home-page .project-symbol img{display:block;width:40px;height:40px;object-fit:contain}
+  .home-page .project-copy{height:48.898px;display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+  .home-page .project-title{font-family:Geist,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:400;line-height:22.4px;color:#21201c}
+  .home-page .project-copy small{font-family:Geist,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:400;line-height:22.5px;color:rgba(33,32,28,.4)}
+  .home-page .project-arrow{width:24px;height:24px;flex:0 0 24px;margin-left:auto;display:block}
+  .home-page .project-arrow img{display:block;width:24px;height:24px;object-fit:contain}
+  .home-page .experience-section{display:flex;flex-direction:column;gap:8px;width:100%}
+  .home-page .section-label{margin:0;font-family:Geist,"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:500;line-height:18.2px;letter-spacing:.52px;text-transform:uppercase;color:rgba(33,32,28,.4)}
+  .home-page .experience-list{display:flex;flex-direction:column;width:100%}
+  .home-page .experience-row{width:100%;height:68px;min-height:68px;display:flex;align-items:center;gap:16px;padding:0;border-bottom:1px solid #e2e2e2}
+  .home-page .company-mark{position:relative;width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;overflow:hidden;border-radius:4px;background:#eae7e3}
+  .home-page .company-mark img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+  .home-page .company-mark.product-mark img{width:29.1px;height:31.2px}
+  .home-page .company-mark.stealth-mark img{width:34px;height:29px}
+  .home-page .company-mark.gtcsys-mark img{width:29.565px;height:12.431px}
+  .home-page .company-mark.shiora-mark img{width:44.177px;height:44.177px;max-width:none;max-height:none;object-fit:cover}
+  .home-page .company-mark.edit-ant-mark,.home-page .company-mark.film-studio-mark{width:48px;height:48px;flex-basis:48px}
+  .home-page .company-mark.edit-ant-mark img{width:31.91px;height:17.258px}
+  .home-page .company-mark.film-studio-mark img{width:37.296px;height:37.296px}
+  .home-page .company-details{display:flex;flex:1 1 auto;flex-direction:column;gap:0;min-width:0}
+  .home-page .company-details>span{font-family:Geist,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:400;line-height:22.4px;color:#21201c}
+  .home-page .company-details small{font-family:var(--mono);font-size:12px;font-weight:400;line-height:22.4px;color:rgba(33,32,28,.4)}
+  .home-page .role-details{display:flex;flex:0 0 181px;flex-direction:column;align-items:flex-end;gap:0;text-align:right}
+  .home-page .role-details>span{font-family:var(--mono);font-size:14px;font-weight:400;line-height:19.6px;text-transform:uppercase;color:#21201c}
+  .home-page .role-details small{font-family:var(--mono);font-size:12px;font-weight:400;line-height:22.4px;color:rgba(33,32,28,.4)}
+  .home-page .role-continuation{border-bottom:1px solid #e2e2e2}
+  .home-page .role-continuation .company-mark,.home-page .role-continuation .company-details{visibility:hidden}
+  .home-page .site-footer{display:flex;flex-direction:column;gap:64px;width:100%}
+  .home-page .footer-main{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+  .home-page .social-links{display:flex;align-items:center;gap:16px}
+  .home-page .social-links a{width:24px;height:24px;display:grid;place-items:center;border:0;background:transparent;color:#21201c}
+  .home-page .social-links a:hover{background:transparent;opacity:.7}
+  .home-page .social-links img{display:block;width:24px;height:24px;object-fit:contain}
+  .home-page .contact-card{position:relative;width:221px;min-height:96px;display:flex;flex-direction:column;gap:10px;padding:10px 20px;border:0;border-radius:0 0 6px 6px;background:#eae7e3}
+  .home-page .contact-card small{margin:0;font-family:var(--mono);font-size:8px;font-weight:400;line-height:8.915px;letter-spacing:0;text-transform:none;color:rgba(33,32,28,.4)}
+  .home-page .contact-card a{font-family:Geist,"Helvetica Neue",Arial,sans-serif;font-size:12px;font-weight:400;line-height:17.829px;color:#000}
+  .home-page .connect-sticker{position:absolute;top:-12px;right:-10px;display:block;width:62.86px;height:34.287px;object-fit:contain}
+  .home-page .footer-credits{display:flex;justify-content:space-between;align-items:flex-start;width:100%;height:21px;padding:0;border:0;font-family:var(--mono);font-size:14px;font-weight:400;line-height:21px;letter-spacing:0;text-transform:none;color:rgba(33,32,28,.4)}
+}
