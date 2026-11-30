@@ -5,9 +5,9 @@ type Tab = "projects" | "visuals" | "motion";
 type Overlay = "expanded" | "clock" | null;
 
 const projects = [
-  { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", action: true },
-  { name: "Tria", detail: "Product Design 0-1", mark: "✣", tone: "ink" },
-  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink" },
+  { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", asset: "/assets/home/splitero-mark.png", action: true },
+  { name: "Tria", detail: "Product Design 0-1", mark: "✣", tone: "ink", asset: "/assets/home/tria-mark.png" },
+  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink", asset: "/assets/home/openfile-mark.png" },
   { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink" },
 ];
 
@@ -24,13 +24,13 @@ const artwork = [
 ];
 
 const experience = [
-  { company: "Product Designer", location: "India- Remote", role: "PRODUCT DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "P", color: "pink" },
-  { company: "Stealth Startup", location: "India- Remote", role: "PRODUCT DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "▲", color: "grey" },
-  { company: "GTCSYS Technology Partners", location: "Ahmedabad", role: "DESIGN LEAD", dates: "Jan 2025 to Aug 2026", mark: "GTC", color: "blue" },
-  { company: "", location: "", role: "SR. UI/ UX DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "", color: "" },
-  { company: "Shiora Creative Studio", location: "Raipur", role: "SR. UI DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "shio", color: "pink" },
-  { company: "Edit Ant", location: "Raipur", role: "UI DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "ea", color: "grey" },
-  { company: "Film Studio", location: "Raipur", role: "VISUAL & MOTION DESIGNER", dates: "Jan 2025 to Aug 2026", mark: "▧", color: "grey" },
+  { company: "Product Designer", location: "India- Remote", role: "PRODUCT DESIGNER", dates: "Jan 2025 to Aug 2026", asset: "/assets/home/product-designer-mark.png", markClass: "product-mark" },
+  { company: "Stealth Startup", location: "India- Remote", role: "PRODUCT DESIGNER", dates: "Jan 2025 to Aug 2026", asset: "/assets/home/stealth-startup-mark.png", markClass: "stealth-mark" },
+  { company: "GTCSYS Technology Partners", location: "Ahmedabad", role: "DESIGN LEAD", dates: "Jan 2025 to Aug 2026", asset: "/assets/home/gtcsys-mark.png", markClass: "gtcsys-mark" },
+  { company: "", location: "", role: "SR. UI/ UX DESIGNER", dates: "Jan 2025 to Aug 2026" },
+  { company: "Shiora Creative Studio", location: "Raipur", role: "SR. UI DESIGNER", dates: "Jan 2025 to Aug 2026", asset: "/assets/home/shiora-mark.png", markClass: "shiora-mark" },
+  { company: "Edit Ant", location: "Raipur", role: "UI DESIGNER", dates: "Jan 2025 to Aug 2026", asset: "/assets/home/edit-ant-mark.png", markClass: "edit-ant-mark" },
+  { company: "Film Studio", location: "Raipur", role: "VISUAL & MOTION DESIGNER", dates: "Jan 2025 to Aug 2026", asset: "/assets/home/film-studio-mark.png", markClass: "film-studio-mark" },
 ];
 
 function ActionButton({ children, onClick, dark = false }: { children: ReactNode; onClick?: () => void; dark?: boolean }) {
@@ -41,7 +41,7 @@ function Header() {
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" aria-label="Rohit home">ROHIT</a>
-      <a className="resume-link" href="mailto:rohitpatelhq@gmail.com?subject=Resume%20request">RESUME <span aria-hidden="true">↗</span></a>
+      <a className="resume-link" href="mailto:rohitpatelhq@gmail.com?subject=Resume%20request">RESUME <img className="resume-icon" src="/assets/home/resume-icon.png" alt="" /></a>
     </header>
   );
 }
@@ -50,9 +50,9 @@ function ProjectList({ onOpenCase }: { onOpenCase: () => void }) {
   return <div className="project-list">
     {projects.map((project, index) => {
       const content = <>
-        <span className={`project-symbol ${project.tone}`}>{project.mark}</span>
+        <span className={`project-symbol ${project.tone}`}><img src={project.asset} alt="" /></span>
         <span className="project-copy"><span className="project-title">{project.name}</span><small>{project.detail}</small></span>
-        <span className="project-arrow" aria-hidden="true">↗</span>
+        <span className="project-arrow" aria-hidden="true"><img src="/assets/home/project-arrow.png" alt="" /></span>
       </>;
       return project.action
         ? <button className="project-row" key={`${project.name}-${index}`} onClick={onOpenCase}>{content}</button>
@@ -66,7 +66,7 @@ function Experience() {
     <h2 className="section-label">EXPERIENCE</h2>
     <div className="experience-list">
       {experience.map((item, index) => <div className={`experience-row ${item.company ? "" : "role-continuation"}`} key={index}>
-        <span className={`company-mark ${item.color}`}>{item.mark}</span>
+        <span className={`company-mark ${item.markClass ?? ""}`}>{item.asset && <img src={item.asset} alt="" />}</span>
         <span className="company-details">{item.company && <span>{item.company}</span>}{item.location && <small>{item.location}</small>}</span>
         <span className="role-details"><span>{item.role}</span><small>{item.dates}</small></span>
       </div>)}
@@ -75,10 +75,7 @@ function Experience() {
 }
 
 function SocialIcon({ type }: { type: "linkedin" | "dribbble" | "instagram" | "github" }) {
-  if (type === "linkedin") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.5H2.4V21h2.8V8.5ZM3.8 6.8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4ZM21.6 13.8c0-3.7-2-5.4-4.7-5.4a4.1 4.1 0 0 0-3.7 2V8.5h-2.8V21h2.8v-6.2c0-1.6.3-3.2 2.4-3.2s2.1 1.9 2.1 3.3V21h2.9v-7.2Z"/></svg>;
-  if (type === "dribbble") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M7 4.3c4.7 5.2 7.3 10.1 8.8 15.1M3.3 9.2c5.6.3 11.4-1.2 15.3-4M5.4 18.9c3.1-4.1 8.5-6.2 15-5.2" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>;
-  if (type === "instagram") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.8" cy="6.5" r="1.2"/></svg>;
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5c-4.2 1.3-4.2-2.1-5.9-2.5m11.8 5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C5.7 3.7 4.7 4 4.7 4a4.3 4.3 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <img src={"/assets/home/" + type + "-icon.png"} alt="" aria-hidden="true" />;
 }
 
 function Footer() {
@@ -93,7 +90,7 @@ function Footer() {
     <div className="footer-main">
       <nav className="social-links" aria-label="Social links">{socials.map(s => <a key={s.type} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}><SocialIcon type={s.type}/></a>)}</nav>
       <div className="contact-card">
-        <strong>Lets<br/>connect</strong>
+        <img className="connect-sticker" src="/assets/home/connect-sticker.png" alt="Let’s connect" />
         <small>email</small><a href="mailto:rohitpatelhq@gmail.com">rohitpatelhq@gmail.com</a>
         <small>contact</small><a href="tel:8457899552">8457899552</a>
       </div>
