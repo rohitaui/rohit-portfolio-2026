@@ -332,3 +332,8 @@ button.project-row{cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   .portfolio-tab,.portfolio-content-transition{transition:none!important;animation:none!important;transform:none!important}
 }
+
+
+/* Close the seam between the overlapping tab shapes and the content surface. */
+.portfolio-tabs{position:relative;z-index:2}
+.portfolio-content-transition{position:relative;z-index:1;margin-top:-4px}
