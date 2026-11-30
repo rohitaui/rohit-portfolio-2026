@@ -337,3 +337,19 @@ button.project-row{cursor:pointer}
 /* Close the seam between the overlapping tab shapes and the content surface. */
 .portfolio-tabs{position:relative;z-index:2}
 .portfolio-content-transition{position:relative;z-index:1;margin-top:-4px}
+
+
+/* Extend the gallery's own dotted surface behind the lifted active tab. */
+.gallery-section{isolation:isolate}
+.gallery-section::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-3px;
+  left:0;
+  right:0;
+  height:4px;
+  background:inherit;
+  pointer-events:none;
+}
+.gallery-grid,.gallery-section>.action-button{z-index:1}
