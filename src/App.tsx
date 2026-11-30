@@ -52,7 +52,7 @@ function ProjectList({ onOpenCase }: { onOpenCase: () => void }) {
       const content = <>
         <span className={`project-symbol ${project.tone}`}><img src={project.asset} alt="" /></span>
         <span className="project-copy"><span className="project-title">{project.name}</span><small>{project.detail}</small></span>
-        <span className="project-arrow" aria-hidden="true"><img src="/assets/home/project-arrow.png" alt="" /></span>
+        <span className="project-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><mask id={`project-arrow-mask-${index}`} style={{maskType:"alpha"}} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#D9D9D9"/></mask><g mask={`url(#project-arrow-mask-${index})`}><path d="M12.9 21L10.05 13.95L3 11.1V9.7L21 3L14.3 21H12.9Z" fill="#1C1B1F"/></g></svg></span>
       </>;
       return project.action
         ? <button className="project-row" key={`${project.name}-${index}`} onClick={onOpenCase}>{content}</button>
