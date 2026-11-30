@@ -117,7 +117,7 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
 
   useEffect(() => {
-    const updateScale = () => setScale(Math.max(window.innerWidth / 2560, window.innerHeight / 1351));
+    const updateScale = () => setScale(Math.min(window.innerWidth / 2560, window.innerHeight / 1351));
     updateScale();
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);
