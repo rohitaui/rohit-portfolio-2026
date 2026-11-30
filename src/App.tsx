@@ -123,6 +123,17 @@ function GalleryOverlay({ mode, onClose, onClock }: { mode: "visuals" | "motion"
     return () => window.removeEventListener("resize", updateScale);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("button")) return;
     drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y };
