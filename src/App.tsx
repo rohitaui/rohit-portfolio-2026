@@ -9,8 +9,7 @@ const isVideoSource = (src: string) => /\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src);
 const projects = [
   { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", asset: "/assets/home/splitero-mark.png", action: true },
   { name: "Tria", detail: "Product Design 0-1", mark: "✣", tone: "ink", asset: "/assets/home/tria-mark.png" },
-  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink", asset: "/assets/home/openfile-mark.png" },
-  { name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink", asset: "/assets/home/openfile-mark.png" },
+  ...Array.from({ length: 6 }, () => ({ name: "Openfile", detail: "Framer templates, shown in full before you buy", mark: "◎", tone: "ink", asset: "/assets/home/openfile-mark.png" })),
 ];
 
 const artwork = [
@@ -49,17 +48,22 @@ function Header() {
 }
 
 function ProjectList({ onOpenCase }: { onOpenCase: () => void }) {
-  return <div className="project-list">
+  const [expanded, setExpanded] = useState(false);
+  return <div className={expanded ? "project-list project-list-expanded" : "project-list"}>
     {projects.map((project, index) => {
       const content = <>
         <span className={`project-symbol ${project.tone}`}><img src={project.asset} alt="" /></span>
         <span className="project-copy"><span className="project-title">{project.name}</span><small>{project.detail}</small></span>
-        <span className="project-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><mask id={`project-arrow-mask-${index}`} style={{maskType:"alpha"}} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#D9D9D9"/></mask><g mask={`url(#project-arrow-mask-${index})`}><path d="M12.9 21L10.05 13.95L3 11.1V9.7L21 3L14.3 21H12.9Z" fill="#1C1B1F"/></g></svg></span>
+        <span className="project-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12.9 21L10.05 13.95L3 11.1V9.7L21 3L14.3 21H12.9Z" fill="#1C1B1F"/></svg></span>
       </>;
       return project.action
         ? <button className="project-row" key={`${project.name}-${index}`} onClick={onOpenCase}>{content}</button>
         : <div className="project-row project-row-static" key={`${project.name}-${index}`}>{content}</div>;
     })}
+    {!expanded && <div className="project-list-fade" aria-hidden="true"/>}
+    <button className="project-list-more" onClick={() => setExpanded(value => !value)}>
+      {expanded ? "SHOW LESS" : "EXPLORE MORE"} <span aria-hidden="true">↗</span>
+    </button>
   </div>;
 }
 
