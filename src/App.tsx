@@ -91,8 +91,9 @@ function Footer() {
       <nav className="social-links" aria-label="Social links">{socials.map(s => <a key={s.type} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}><SocialIcon type={s.type}/></a>)}</nav>
       <div className="contact-card">
         <img className="connect-sticker" src="/assets/home/connect-sticker.png" alt="Let’s connect" />
-        <small>email</small><a href="mailto:rohitpatelhq@gmail.com">rohitpatelhq@gmail.com</a>
-        <small>contact</small><a href="tel:8457899552">8457899552</a>
+        <div className="contact-field"><small>email</small><a href="mailto:rohitpatelhq@gmail.com">rohitpatelhq@gmail.com</a></div>
+        <div className="contact-field"><small>contact</small><a href="tel:8457899552">8457899552</a></div>
+        <span className="contact-scallops" aria-hidden="true" />
       </div>
     </div>
     <div className="footer-credits"><span>© 2026 Rohit. All rights reserved.</span><span>Made with care in Figma</span></div>
