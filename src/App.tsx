@@ -4,7 +4,7 @@ import { portfolioAssets } from "./portfolioAssets";
 type Tab = "projects" | "visuals" | "motion";
 type Overlay = "expanded" | null;
 type SelectedMedia = { src: string; alt: string } | null;
-const isVideoSource = (src: string) => /\\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src);
+const isVideoSource = (src: string) => /\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src);
 
 const projects = [
   { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", asset: "/assets/home/splitero-mark.png", action: true },
@@ -186,9 +186,11 @@ function MediaLightbox({ media, onClose }: { media: { src: string; alt: string }
   const [zoom, setZoom] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
-  const isVideo = /\\.(mp4|webm|ogg)(?:[?#]|$)/i.test(media.src);
+  const isVideo = /\.(mp4|webm|ogg)(?:[?#]|$)/i.test(media.src);
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); onClose(); }
       if (event.key === "+" || event.key === "=") setZoom(value => Math.min(4, value + .25));
@@ -196,7 +198,10 @@ function MediaLightbox({ media, onClose }: { media: { src: string; alt: string }
       if (event.key === "0") { setZoom(1); setPosition({ x: 0, y: 0 }); }
     };
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKey);
+    };
   }, [onClose]);
 
   const changeZoom = (amount: number) => setZoom(value => {
@@ -204,9 +209,10 @@ function MediaLightbox({ media, onClose }: { media: { src: string; alt: string }
     if (next === 1) setPosition({ x: 0, y: 0 });
     return next;
   });
+  const resetZoom = () => { setZoom(1); setPosition({ x: 0, y: 0 }); };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (zoom <= 1 || isVideo) return;
+    if (zoom <= 1 || isVideo || (event.target as HTMLElement).closest("button")) return;
     drag.current = { x: event.clientX, y: event.clientY, ox: position.x, oy: position.y };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -218,19 +224,22 @@ function MediaLightbox({ media, onClose }: { media: { src: string; alt: string }
     event.preventDefault();
     changeZoom(event.deltaY < 0 ? .2 : -.2);
   };
+  const mediaTransform = { transform: \`translate(\${position.x}px,\${position.y}px) scale(\${zoom})\` };
 
   return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label={media.alt} onClick={onClose}>
-    <button className="media-lightbox-close" onClick={onClose} aria-label="Close media viewer">×</button>
+    <button className="media-lightbox-close" onClick={onClose} aria-label="Close media viewer">
+      <img src="/assets/expanded-gallery/close-preview.svg" alt="" />
+    </button>
+    <div className="media-lightbox-stage" onClick={event => event.stopPropagation()} onWheel={onWheel} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+      {isVideo
+        ? <video src={media.src} controls autoPlay playsInline style={mediaTransform}/>
+        : <img src={media.src} alt={media.alt} draggable={false} style={mediaTransform}/>}
+    </div>
     <div className="media-lightbox-controls" onClick={event => event.stopPropagation()}>
       <button onClick={() => changeZoom(-.25)} aria-label="Zoom out" disabled={zoom <= 1}>−</button>
       <span>{Math.round(zoom * 100)}%</span>
       <button onClick={() => changeZoom(.25)} aria-label="Zoom in" disabled={zoom >= 4}>+</button>
-      <button onClick={() => { setZoom(1); setPosition({ x: 0, y: 0 }); }} aria-label="Reset zoom">RESET</button>
-    </div>
-    <div className="media-lightbox-stage" onClick={event => event.stopPropagation()} onWheel={onWheel} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
-      {isVideo
-        ? <video src={media.src} controls autoPlay playsInline/>
-        : <img src={media.src} alt={media.alt} draggable={false} style={{ transform: `translate(${position.x}px,${position.y}px) scale(${zoom})` }}/>}
+      <button onClick={resetZoom} aria-label="Reset zoom">RESET</button>
     </div>
     <span className="media-lightbox-caption">{media.alt}</span>
   </div>;
