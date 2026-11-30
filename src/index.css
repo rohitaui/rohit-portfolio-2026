@@ -353,3 +353,13 @@ button.project-row{cursor:pointer}
   pointer-events:none;
 }
 .gallery-grid,.gallery-section>.action-button{z-index:1}
+
+
+/* Fix the actual seam: the active tab was translated up by 2px,
+   exposing the page background between its bottom edge and the project panel. */
+@media (min-width:1101px){
+  .home-page .portfolio-tab.active{transform:translateY(0)!important}
+  .home-page .portfolio-tabs{position:relative;z-index:5}
+  .home-page .project-list,
+  .home-page .gallery-section{position:relative;z-index:1;margin-top:0}
+}
