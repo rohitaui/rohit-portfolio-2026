@@ -118,3 +118,27 @@ button.project-row{cursor:pointer}
 }
 .gallery-visuals{background:radial-gradient(circle,rgba(67,82,100,.17) .7px,transparent .8px) 0 0/6px 6px,#d5dde6}
 .gallery-motion{background:radial-gradient(circle,rgba(91,103,85,.19) .7px,transparent .8px) 0 0/6px 6px,#c9d0c3}
+
+
+/* Case-study showcase dimensions measured from the source frame. */
+.case-brand-pair{grid-template-columns:365.07fr 450.93fr;gap:0;margin-top:20px}
+.case-brand-image,.case-wordmark-card{min-height:318.65px}
+.case-website-image{width:100%;height:auto;aspect-ratio:816/318.65;object-fit:cover;margin-top:20px}
+.case-section{gap:20px;margin-bottom:20px}
+.conclusion-case{margin-top:20px;margin-bottom:42px}
+.contact-card{width:220px;min-height:96px;padding:12px 13px;gap:5px}
+.contact-card strong{font-size:17px;top:11px;right:12px}
+.contact-card a{font-size:9px;line-height:12px}
+@media(max-width:1100px){
+ .case-brand-image,.case-wordmark-card{min-height:0;aspect-ratio:365.07/318.65}
+ .case-brand-pair{grid-template-columns:44.74% 55.26%;gap:0}
+ .case-website-image{aspect-ratio:816/318.65}
+ .contact-card{width:220px;min-height:96px}
+}
+@media(max-width:600px){
+ .case-brand-image,.case-wordmark-card{min-height:0;aspect-ratio:365.07/318.65}
+ .case-brand-pair{grid-template-columns:44.74% 55.26%;gap:0;margin-top:12px}
+ .case-website-image{aspect-ratio:816/318.65;margin-top:12px}
+ .case-section{gap:12px;margin-bottom:16px}
+ .contact-card{width:58%;min-height:108px}
+}
