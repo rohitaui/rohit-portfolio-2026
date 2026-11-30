@@ -313,8 +313,8 @@ button.project-row{cursor:pointer}
 .portfolio-tab:not(.active):hover{transform:translateY(-1px);z-index:4!important;color:#55534e}
 .portfolio-content-transition{width:100%;min-width:0;animation:portfolio-tab-enter 300ms cubic-bezier(.22,.8,.24,1) both}
 @keyframes portfolio-tab-enter{
-  from{opacity:0;transform:translateY(7px)}
-  to{opacity:1;transform:translateY(0)}
+  from{opacity:0}
+  to{opacity:1}
 }
 @media (min-width:1101px){
   .home-page .portfolio-tab{background-position:center bottom;background-repeat:no-repeat}
@@ -362,4 +362,10 @@ button.project-row{cursor:pointer}
   .home-page .portfolio-tabs{position:relative;z-index:5}
   .home-page .project-list,
   .home-page .gallery-section{position:relative;z-index:1;margin-top:0}
+}
+
+
+/* Keep the content panel locked to the tab baseline during category changes. */
+@media (min-width:1101px){
+  .home-page .portfolio-content-transition{transform:none!important}
 }
