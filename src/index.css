@@ -638,3 +638,32 @@ button.project-row{cursor:pointer}
   .home-page .contact-card{width:221px;max-width:100%}
   .home-page .footer-credits{flex-wrap:wrap;row-gap:8px}
 }
+
+
+/* Slightly enlarged footer pass — keeps the original layout, adds ~10% presence. */
+@media (min-width:1101px){
+  .home-page .site-footer{height:230px;min-height:230px}
+  .home-page .site-footer>.section-label{height:21px;flex-basis:21px;margin-bottom:17px;font-size:14px;line-height:19.6px;letter-spacing:.56px}
+  .home-page .footer-main{height:101px;min-height:101px;flex-basis:101px;margin-bottom:69px}
+  .home-page .social-links{width:158px;height:26px;gap:17px}
+  .home-page .social-links a{width:26px;height:26px;flex-basis:26px}
+  .home-page .social-links img{width:26px;height:26px}
+  .home-page .contact-card{width:243px;height:101px;min-height:101px;flex-basis:243px;gap:11px;padding:11px 22px}
+  .home-page .contact-field{width:199px;height:34px;min-height:34px;flex-basis:34px;gap:4px}
+  .home-page .contact-card small{height:10px;font-size:8.8px;line-height:9.8px}
+  .home-page .contact-card a{height:20px;font-size:13px;line-height:19.2px}
+  .home-page .connect-sticker{top:-13px;right:-11px;width:69px;height:37.7px}
+  .home-page .contact-scallops{bottom:-5.8px;height:16.5px;background-image:radial-gradient(circle 8.25px at 8.25px 8.25px,#eae7e3 99%,transparent 100%);background-size:13.3px 16.5px}
+  .home-page .footer-credits{height:23px;min-height:23px;flex-basis:23px;font-size:15px;line-height:22.5px}
+}
+@media (max-width:1100px){
+  .home-page .contact-card{width:232px;min-height:100px;height:100px;padding:11px 18px;gap:7px}
+  .home-page .contact-field{gap:4px}
+  .home-page .contact-card small{font-size:8px;line-height:10px}
+  .home-page .contact-card a{font-size:11px;line-height:16px}
+  .home-page .connect-sticker{width:66px;height:36px;top:-12px;right:-10px}
+}
+@media (max-width:600px){
+  .home-page .contact-card{width:232px;max-width:100%}
+  .home-page .footer-credits{font-size:8px;line-height:13px}
+}
