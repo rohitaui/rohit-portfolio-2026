@@ -224,7 +224,7 @@ function MediaLightbox({ media, onClose }: { media: { src: string; alt: string }
     event.preventDefault();
     changeZoom(event.deltaY < 0 ? .2 : -.2);
   };
-  const mediaTransform = { transform: \`translate(\${position.x}px,\${position.y}px) scale(\${zoom})\` };
+  const mediaTransform = { transform: "translate(" + position.x + "px," + position.y + "px) scale(" + zoom + ")" };
 
   return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label={media.alt} onClick={onClose}>
     <button className="media-lightbox-close" onClick={onClose} aria-label="Close media viewer">
