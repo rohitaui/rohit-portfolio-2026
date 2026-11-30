@@ -187,12 +187,12 @@ function CaseStudy({ onBack }: { onBack: () => void }) {
       <section className="case-section intro-case">
         <h2 className="section-label">INTRODUCTION</h2>
         <p>Embark on a visual journey as we delve into the metamorphosis of a rudimentary LoFi wireframe into a visually enchanting real estate website. Tasked with the challenge of breathing life into the client’s initial concept, our design journey unfolds with a focus on color schemes, illustrations, and an overall aesthetic overhaul.</p>
-        <img className="case-brand-image" src={portfolioAssets.caseBrand} alt="Splitero brand exploration and visual identity"/>
+        <div className="case-brand-pair"><img className="case-brand-image" src={portfolioAssets.caseBrand} alt="Splitero house imagery from the brand exploration"/><div className="case-wordmark-card"><span>Splitero</span><small>BRAND IDENTITY / 2022</small></div></div>
       </section>
       <section className="case-section objective-case">
         <h2 className="section-label">OBJECTIVE</h2>
         <p>Our mission was clear - elevate the client’s vision by infusing creativity, personality, and user-centric design into the initial wireframe, creating a digital space that not only meets functional requirements but also captivates the audience.</p>
-        <img className="case-website-image" src={portfolioAssets.caseWebsite} alt="Splitero real estate website interface design"/>
+        <div className="case-site-preview" aria-label="A visual mockup of the Splitero website interface"><div className="mock-browser"><div className="mock-browser-bar"><i/><i/><i/><span>splitero.com</span></div><div className="mock-nav"><b>Splitero</b><span>How it works</span><span>About us</span><span>FAQ</span><button>Get cash estimate</button></div><div className="mock-hero"><div><small>HOME EQUITY INVESTMENT</small><strong>Make your home<br/>work for you.</strong><p>Access your home equity without monthly payments.</p><button>Get cash estimate ↗</button></div><div className="mock-house"><img src={portfolioAssets.caseBrand} alt="Home photography used in the Splitero concept"/></div></div><div className="mock-benefits"><span>Quick cash</span><span>No monthly payments</span><span>Keep your home</span></div></div><div className="mock-side-card"><small>HOW IT WORKS</small><b>We partner with you for the life of your homeownership.</b><span>01&nbsp; Apply online</span><span>02&nbsp; Review your offer</span><span>03&nbsp; Receive funding</span></div></div>
       </section>
       <section className="case-section conclusion-case">
         <h2 className="section-label">CONCLUSION</h2>
@@ -209,6 +209,6 @@ function CaseStudy({ onBack }: { onBack: () => void }) {
 
 export default function App() {
   const [view, setView] = useState<"home" | "case">("home");
-  const back = () => { setView("home"); window.scrollTo({ top: 0, behavior: "instant" }); };
+  const back = () => { setView("home"); window.scrollTo({ top: 0, behavior: "auto" }); };
   return view === "case" ? <CaseStudy onBack={back}/> : <Home onOpenCase={() => { setView("case"); window.scrollTo({ top: 0, behavior: "instant" }); }}/>;
 }
