@@ -4,6 +4,7 @@ import { portfolioAssets } from "./portfolioAssets";
 type Tab = "projects" | "visuals" | "motion";
 type Overlay = "expanded" | null;
 type SelectedMedia = { src: string; alt: string } | null;
+const isVideoSource = (src: string) => /\\.(mp4|webm|ogg)(?:[?#]|$)/i.test(src);
 
 const projects = [
   { name: "Splitero", detail: "Product & Branding", mark: "S", tone: "coral", asset: "/assets/home/splitero-mark.png", action: true },
@@ -105,7 +106,7 @@ function Gallery({ mode, onOpenMedia, onExpand }: { mode: "visuals" | "motion"; 
   return <section className={`gallery-section gallery-${mode}`} aria-label={mode === "visuals" ? "Visual work" : "Motion work"}>
     <div className="gallery-grid">
       {artwork.map((item, index) => <button className={`artwork-card ${item.className}`} key={item.name} onClick={() => onOpenMedia({ src: item.src, alt: item.name })} aria-label={`Open ${item.name}`}>
-        <img src={item.src} alt={item.name} loading={index > 3 ? "lazy" : "eager"}/>
+        {isVideoSource(item.src) ? <video src={item.src} muted playsInline preload="metadata"/> : <img src={item.src} alt={item.name} loading={index > 3 ? "lazy" : "eager"}/>}
       </button>)}
     </div>
     <ActionButton dark onClick={onExpand}>EXPAND <span aria-hidden="true">⛶</span></ActionButton>
@@ -127,6 +128,7 @@ function GalleryOverlay({ mode, onClose, onOpenMedia }: { mode: "visuals" | "mot
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (document.querySelector(".media-lightbox")) return;
         event.preventDefault();
         onClose();
       }
@@ -163,7 +165,7 @@ function GalleryOverlay({ mode, onClose, onOpenMedia }: { mode: "visuals" | "mot
         className={`expanded-gallery-artwork ${item.className}`}
         style={{ left: item.left, top: item.top, width: item.width, height: item.height }}
       >
-        <button className="expanded-gallery-artwork-button" onClick={() => onOpenMedia({ src: item.src, alt: item.name })} aria-label={`View ${item.name}`}><img src={item.src} alt={item.name} draggable={false}/></button>
+        <button className="expanded-gallery-artwork-button" onClick={() => onOpenMedia({ src: item.src, alt: item.name })} aria-label={`View ${item.name}`}>{isVideoSource(item.src) ? <video src={item.src} muted playsInline preload="metadata" draggable={false}/> : <img src={item.src} alt={item.name} draggable={false}/>}</button>
       </div>)}
     </div>
     <div className="expanded-gallery-toolbar">
