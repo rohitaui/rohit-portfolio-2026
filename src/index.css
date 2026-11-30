@@ -283,3 +283,12 @@ button.project-row{cursor:pointer}
   .home-page .contact-card{height:92px;min-height:92px}
   .home-page .footer-credits{height:21px;min-height:21px;padding:0;margin:0;border:0}
 }
+
+
+/* Exact handoff tab silhouettes (projects 120x38, secondary tabs 120x30). */
+@media (min-width:1101px){
+  .home-page .portfolio-tab{border-radius:0;background-color:transparent!important;background-repeat:no-repeat;background-position:left bottom;background-size:120px 38px}
+  .home-page .portfolio-tab:nth-child(1){background-image:url("/assets/home/tab-projects.svg");padding-top:0}
+  .home-page .portfolio-tab:nth-child(2){background-image:url("/assets/home/tab-visuals.svg");background-size:120px 30px;padding-top:8px}
+  .home-page .portfolio-tab:nth-child(3){background-image:url("/assets/home/tab-motion.svg");background-size:120px 30px;padding-top:8px}
+}
